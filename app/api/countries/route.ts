@@ -70,6 +70,12 @@ function selectBestMatch(
 }
 
 export async function GET(request: NextRequest) {
+
+   return NextResponse.json(
+      { error: "The country lookup service is temporarily unavailable." },
+      { status: 500 }
+    );
+    
   const name = request.nextUrl.searchParams.get("name")?.trim();
 
   if (!name) {
